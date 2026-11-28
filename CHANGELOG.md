@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### Added
+
+- Built with every library of nixpkgs' `ffmpeg-full` that works in a
+  self-contained binary. New encoders: openh264, kvazaar, rav1e, vvenc
+  (H.266), xeve (MPEG-5 EVC), xavs and xavs2, shine, vo-amrwbenc, gsm, ilbc,
+  codec2 and lc3; new decoders: xevd, davs2, uavs3d, lcevc-dec and modplug.
+  Also JPEG XL (libjxl), ICC profiles (lcms2), OpenColorIO, ARIB subtitles,
+  DVD (`dvdvideo`), VMAF, ZeroMQ commands, speech to text (`whisper`), text
+  to speech (`flite`), HAP (snappy) and `drawvg`. On Linux, V4L2 and
+  IEEE 1394 capture.
+
 ### Fixed
 
 - On Linux, ALSA input and output (`-f alsa`) did not work: they stopped with

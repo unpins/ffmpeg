@@ -70,17 +70,18 @@ built-in codecs, formats and filters:
 - **Network** — HTTPS and the other TLS protocols (OpenSSL), SRT (libsrt), SFTP
   (libssh), RIST (librist), and RTMP including `rtmps://`, `rtmpe://` and
   `rtmpts://`
-- **Video encoders** — libx264 (H.264), libx265 (H.265, 8/10/12-bit), libsvtav1 and libaom (AV1), libvpx (VP8/VP9), libxvid, libtheora
-- **Video decoders** — libdav1d (AV1)
-- **Audio encoders** — libopus, libvorbis, libmp3lame, libtwolame (MP2), libspeex, libopencore-amrnb
-- **Audio decoders** — libopencore-amrwb, libopenmpt (tracker formats: MOD / XM / IT / S3M / MPTM / …), libgme (NES / SNES / Genesis / Game Boy / MSX chiptunes)
+- **Video encoders** — libx264 and libopenh264 (H.264), libx265 and libkvazaar (H.265; x265 in 8/10/12-bit, 8-bit only on 32-bit Linux), libsvtav1, libaom and librav1e (AV1), libvpx (VP8/VP9), libvvenc (H.266/VVC), liboapv (APV), libxeve (MPEG-5 EVC; not on Linux ARM, POWER or RISC-V), libxavs and libxavs2 (AVS/AVS2), libxvid, libtheora
+- **Video decoders** — libdav1d (AV1), libxevd (MPEG-5 EVC; not on Linux ARM, POWER or RISC-V), libdavs2 (AVS2), libuavs3d (AVS3), liblcevc-dec (LCEVC; not on POWER or RISC-V)
+- **Audio encoders** — libopus, libvorbis, libmp3lame and libshine (MP3), libtwolame (MP2), libspeex, libopencore-amrnb, libvo-amrwbenc (AMR-WB), libgsm, libilbc, libcodec2, liblc3
+- **Audio decoders** — libopencore-amrwb, libopenmpt and libmodplug (tracker formats: MOD / XM / IT / S3M / MPTM / …), libgme (NES / SNES / Genesis / Game Boy / MSX chiptunes)
 - **Audio processing** — libsoxr (resampler), librubberband (time-stretch / pitch-shift), libbs2b (stereo crossfeed), libmysofa (HRTF / `sofalizer`)
-- **Images** — libwebp, libopenjpeg (JPEG 2000), librsvg (SVG), zimg (`zscale`)
-- **Compression** — zlib, bzip2, lzma, iconv
-- **Text and subtitles** — libass, freetype, harfbuzz, fribidi, fontconfig (`subtitles`, `drawtext`)
+- **Speech** — whisper (`whisper` filter, speech to text; needs a whisper.cpp model file), flite (`flite` source, text to speech)
+- **Images** — libwebp, libjxl (JPEG XL), libopenjpeg (JPEG 2000), librsvg (SVG), zimg (`zscale`), lcms2 (ICC profiles), OpenColorIO (`ocio`; needs an OCIO config), cairo (`drawvg`)
+- **Compression** — zlib, bzip2, lzma, iconv, snappy (HAP)
+- **Text and subtitles** — libass, freetype, harfbuzz, fribidi, fontconfig (`subtitles`, `drawtext`), libaribb24 and libaribcaption (ARIB subtitles)
 - **Streaming manifests** — libxml2 (DASH / HLS)
-- **Blu-ray** — libbluray
-- **Filters** — libqrencode (QR codes), libquirc (QR decoding), libvidstab (stabilization)
+- **DVD and Blu-ray** — libdvdread and libdvdnav (`dvdvideo`), libbluray
+- **Filters** — libqrencode (QR codes), libquirc (QR decoding), libvidstab (stabilization), libvmaf (quality metric), libzmq (`zmq` / `azmq`, commands at run time)
 - **Teletext** — libzvbi (DVB teletext and VBI)
 - **Fingerprints** — the chromaprint muxer (AcoustID)
 
@@ -94,6 +95,19 @@ These rely on Linux kernel interfaces:
 - **Terminal output** — libcaca (`caca` output device)
 - **ALSA** — audio input and output (`-f alsa`), reaching PipeWire and
   PulseAudio through ALSA's `default`, `pipewire` and `pulse` devices
+- **Video capture** — V4L2 cameras and capture cards (`-f v4l2`, through
+  libv4l2), IEEE 1394 cameras (libdc1394)
+
+### macOS only
+
+- **VideoToolbox** — hardware H.264, HEVC and ProRes encoding
+  (`h264_videotoolbox`, `hevc_videotoolbox`, `prores_videotoolbox`),
+  hardware decoding (`-hwaccel videotoolbox`) and the `scale_vt` filter
+- **AudioToolbox** — AAC, ALAC and iLBC encoders (`aac_at`, `alac_at`,
+  `ilbc_at`) and audio output (`-f audiotoolbox`)
+- **AVFoundation** — camera, microphone and screen capture (`-f avfoundation`)
+- **Core Image** — the `coreimage` filter and `coreimagesrc` source
+- **x11grab** — X11 screen capture via libxcb, from an X server such as XQuartz
 
 ## Build notes
 
@@ -105,15 +119,15 @@ These rely on Linux kernel interfaces:
 - **ALSA** on Linux: ALSA's standard configuration is built into the binary,
   so it works without the system's `/usr/share/alsa`. Your own settings in
   `/etc/asound.conf`, `/etc/alsa/conf.d` and `~/.asoundrc` still apply.
-- **Not included:** `ffplay`; hardware acceleration (VAAPI, VDPAU, NVENC,
-  VideoToolbox, Vulkan), which loads vendor drivers at run time; GnuTLS and
-  libsmbclient; and the libjxl, libgsm, openh264, rav1e, kvazaar,
-  vvenc, libvmaf, lcms2 and libplacebo integrations.
+- **Not included:** `ffplay`; hardware acceleration other than VideoToolbox
+  (VAAPI, VDPAU, NVENC, Vulkan, OpenCL, QSV, AMF), which loads vendor drivers
+  at run time, and with it libplacebo; plugin hosts (frei0r, LADSPA, AviSynth);
+  JACK, OpenAL, SDL and OpenGL output; GnuTLS and libsmbclient.
 - **Tests:** every build that can run its own binary checks the hand-written
   SIMD routines against FFmpeg's portable C ones — the same comparison
   upstream's `checkasm` does, about 15 000 of them — and then encodes a short
-  clip through libaom, SVT-AV1, libvpx, libx264, libx265, libtheora, FFV1,
-  LAME, Opus and Vorbis. CI additionally runs a multi-encoder transcode on each
+  clip through libaom, SVT-AV1, libvpx, libx264, libx265, libtheora, OpenAPV,
+  FFV1, LAME, Opus and Vorbis. CI additionally runs a multi-encoder transcode on each
   platform it can execute, the Windows `.exe` included. The rest of FFmpeg's
   suite (FATE) does not run: nearly all of it needs a 1.35 GB sample archive
   that upstream publishes with no version and no checksum to pin.
