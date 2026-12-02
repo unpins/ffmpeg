@@ -15,6 +15,11 @@
 
 ### Fixed
 
+- The README said the only hardware acceleration was VideoToolbox on macOS.
+  The Windows binary has DXVA2, D3D11VA and D3D12VA decoding, D3D12
+  and Media Foundation encoding, and DirectShow, GDI and Desktop Duplication
+  capture; the README now lists them.
+
 - On Linux, ALSA input and output (`-f alsa`) did not work: they stopped with
   `Cannot access file …/alsa.conf`, because the binary looked for ALSA's
   configuration in a directory that only existed on the build machine. That

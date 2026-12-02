@@ -109,6 +109,23 @@ These rely on Linux kernel interfaces:
 - **Core Image** — the `coreimage` filter and `coreimagesrc` source
 - **x11grab** — X11 screen capture via libxcb, from an X server such as XQuartz
 
+### Windows only
+
+These use the graphics and media interfaces built into Windows, so they need
+no extra driver package:
+
+- **Hardware decoding** — DXVA2, D3D11VA and D3D12VA (`-hwaccel dxva2`,
+  `-hwaccel d3d11va`, `-hwaccel d3d12va`) and the `scale_d3d11` filter
+- **Hardware encoding** — D3D12 (`h264_d3d12va`, `hevc_d3d12va`) and Media
+  Foundation (`h264_mf`, `hevc_mf`, `av1_mf`), which uses the GPU's encoder
+  when there is one; without a GPU encoder, `h264_mf` falls back to Windows'
+  own software H.264 encoder
+- **Media Foundation audio** — AAC, AC-3 and MP3 encoders (`aac_mf`,
+  `ac3_mf`, `mp3_mf`)
+- **Capture** — cameras and microphones (`-f dshow`, `-f vfwcap`), screen
+  capture (`-f gdigrab`, and the `ddagrab` source through Desktop
+  Duplication)
+
 ## Build notes
 
 - **TLS certificates are not checked by default**, as in upstream FFmpeg. With
@@ -119,9 +136,10 @@ These rely on Linux kernel interfaces:
 - **ALSA** on Linux: ALSA's standard configuration is built into the binary,
   so it works without the system's `/usr/share/alsa`. Your own settings in
   `/etc/asound.conf`, `/etc/alsa/conf.d` and `~/.asoundrc` still apply.
-- **Not included:** `ffplay`; hardware acceleration other than VideoToolbox
-  (VAAPI, VDPAU, NVENC, Vulkan, OpenCL, QSV, AMF), which loads vendor drivers
-  at run time, and with it libplacebo; plugin hosts (frei0r, LADSPA, AviSynth);
+- **Not included:** `ffplay`; hardware acceleration that loads vendor
+  drivers at run time (VAAPI, VDPAU, NVENC, Vulkan, OpenCL, QSV, AMF), and
+  with it libplacebo — on macOS and Windows the system's own interfaces above
+  cover it; plugin hosts (frei0r, LADSPA, AviSynth);
   JACK, OpenAL, SDL and OpenGL output; GnuTLS and libsmbclient.
 - **Tests:** every build that can run its own binary checks the hand-written
   SIMD routines against FFmpeg's portable C ones — the same comparison
