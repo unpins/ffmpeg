@@ -97,6 +97,12 @@ These rely on Linux kernel interfaces:
   PulseAudio through ALSA's `default`, `pipewire` and `pulse` devices
 - **Video capture** — V4L2 cameras and capture cards (`-f v4l2`, through
   libv4l2), IEEE 1394 cameras (libdc1394)
+- **Hardware acceleration** (x86_64 and ARM64) — VA-API decoding and
+  encoding (`-hwaccel vaapi`, `h264_vaapi`, `hevc_vaapi`, …) and Vulkan
+  (`-hwaccel vulkan`, `-init_hw_device vulkan`), through the graphics drivers
+  already installed on the system. Without them the binary works in software,
+  as before. `LIBVA_DRIVERS_PATH` and `LIBVA_DRIVER_NAME` pick another VA-API
+  driver; Vulkan's validation layers (`debug=`) are not available.
 
 ### macOS only
 
@@ -136,10 +142,10 @@ no extra driver package:
 - **ALSA** on Linux: ALSA's standard configuration is built into the binary,
   so it works without the system's `/usr/share/alsa`. Your own settings in
   `/etc/asound.conf`, `/etc/alsa/conf.d` and `~/.asoundrc` still apply.
-- **Not included:** `ffplay`; hardware acceleration that loads vendor
-  drivers at run time (VAAPI, VDPAU, NVENC, Vulkan, OpenCL, QSV, AMF), and
-  with it libplacebo — on macOS and Windows the system's own interfaces above
-  cover it; plugin hosts (frei0r, LADSPA, AviSynth);
+- **Not included:** `ffplay`; VDPAU, NVENC, OpenCL, QSV, AMF and libplacebo
+  — on macOS and Windows the system's own interfaces above cover hardware
+  acceleration, and on Linux VA-API and Vulkan do; plugin hosts (frei0r,
+  LADSPA, AviSynth);
   JACK, OpenAL, SDL and OpenGL output; GnuTLS and libsmbclient.
 - **Tests:** every build that can run its own binary checks the hand-written
   SIMD routines against FFmpeg's portable C ones — the same comparison

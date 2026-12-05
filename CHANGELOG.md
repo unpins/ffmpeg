@@ -12,6 +12,9 @@
   DVD (`dvdvideo`), VMAF, ZeroMQ commands, speech to text (`whisper`), text
   to speech (`flite`), HAP (snappy) and `drawvg`. On Linux, V4L2 and
   IEEE 1394 capture.
+- Hardware acceleration on Linux x86_64 and ARM64: VA-API and Vulkan, through
+  the graphics drivers already installed on the system (`-hwaccel vaapi`,
+  `-hwaccel vulkan`). Without them the binary still runs, in software.
 
 ### Fixed
 

@@ -15,6 +15,7 @@
     ulib.mkStandaloneFlake {
       inherit self;
       dnsFallback = true; # resolves hostnames; opt into the Android DNS fallback
+      foreignDlopen = true; # VA-API and Vulkan through the host's drivers
       name = "ffmpeg";
       # Built with --enable-gpl --enable-version3; nixpkgs' ffmpeg meta tracks
       # its own withGPL arg, not our configure flags, so set the effective
@@ -90,7 +91,7 @@
       # nix-lib picks `ffmpeg` as the bare-invocation default on both halves —
       # which is what kept the released `ffmpeg-<ver>-x86_64-windows.exe` (a stem
       # matching no applet) from printing a usage listing.
-      build = origPkgs: ulib.unpinFfmpeg.native origPkgs;
+      build = origPkgs: ulib.unpinFfmpeg.nativeWith { hwaccel = true; } origPkgs;
       windowsBuild = pkgs: ulib.unpinFfmpeg.windows pkgs;
     };
 }
