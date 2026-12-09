@@ -9,7 +9,7 @@
   (H.266), xeve (MPEG-5 EVC), xavs and xavs2, shine, vo-amrwbenc, gsm, ilbc,
   codec2 and lc3; new decoders: xevd, davs2, uavs3d, lcevc-dec and modplug.
   Also JPEG XL (libjxl), ICC profiles (lcms2), OpenColorIO, ARIB subtitles,
-  DVD (`dvdvideo`), VMAF, ZeroMQ commands, speech to text (`whisper`), text
+  unprotected DVDs (`dvdvideo`), VMAF, ZeroMQ commands, speech to text (`whisper`), text
   to speech (`flite`), HAP (snappy) and `drawvg`. On Linux, V4L2 and
   IEEE 1394 capture.
 - Hardware acceleration on Linux x86_64 and ARM64: VA-API and Vulkan, through

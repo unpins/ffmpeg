@@ -80,7 +80,7 @@ built-in codecs, formats and filters:
 - **Compression** — zlib, bzip2, lzma, iconv, snappy (HAP)
 - **Text and subtitles** — libass, freetype, harfbuzz, fribidi, fontconfig (`subtitles`, `drawtext`), libaribb24 and libaribcaption (ARIB subtitles)
 - **Streaming manifests** — libxml2 (DASH / HLS)
-- **DVD and Blu-ray** — libdvdread and libdvdnav (`dvdvideo`), libbluray
+- **DVD and Blu-ray** — libdvdread and libdvdnav (`dvdvideo`), libbluray. Unprotected discs only: libdvdcss, which decrypts commercial DVDs, is not included
 - **Filters** — libqrencode (QR codes), libquirc (QR decoding), libvidstab (stabilization), libvmaf (quality metric), libzmq (`zmq` / `azmq`, commands at run time)
 - **Teletext** — libzvbi (DVB teletext and VBI)
 - **Fingerprints** — the chromaprint muxer (AcoustID)
