@@ -15,4 +15,6 @@ jobs:
       contents: write
       id-token: write
     uses: unpins/action-build/.github/workflows/build.yml@main
+    with:
+      push_sources: true
     secrets: inherit
